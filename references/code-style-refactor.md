@@ -28,8 +28,10 @@ Do not use this workflow to implement features or fix bugs. Keep any requested b
    - Numbered execution flow (①②③...), each number naming its method.
    - A 2–3 line usage example.
    Each flow method's docstring starts with its matching number. Use the same numbering in the module flow and method docs.
-4. Define methods in execution order. The entry point (`run()` or equivalent) appears first and calls the private methods in sequence; method definitions below it follow the same order as execution.
+4. **Put the externally called public entry point (`run()`, `retrieve()`, or equivalent) at the very bottom of the class.** Put its private helper methods (`_name`) above it, ordered top-to-bottom in the execution sequence documented in the module docstring. The file should read as “supporting steps ①②③… → public entry point.” Keep `__init__` near the top of the class after class constants; it is construction/wiring, not the runtime entry point. Do not put helper methods after the public entry point. If a class has multiple externally called public entry points, place them together at the bottom in the order documented and keep all private helpers above them.
 5. Move SQL and constants to module-level constants while preserving every character, including whitespace and line breaks. Do not rewrite or reformat SQL during this refactor.
+
+The intended layout is demonstrated in [code-style-example.md](code-style-example.md). It is a structural example; project-specific imports and types are supplied by the real codebase.
 
 ## 2. Inject I/O through adapters
 

@@ -7,7 +7,7 @@ description: Use for Python coding and reviews, especially Python 3.12 agent, RA
 
 Use this skill for Python implementation and refactoring work across agent, RAG, GraphRAG, semantic-layer, API, and batch code. Treat the repository as the source of truth: inspect its instructions, layout, dependency declarations and lockfile, and existing code before editing. Preserve conventions that are already established and do not introduce a second way to solve the same concern without a clear need.
 
-The **code_style refactor workflow is a central mode of this skill**. Use it only when the user asks for a structure-only/style refactor or equivalent wording; ordinary feature work follows the normal development workflow and may change behavior as requested. In code_style mode, behavior preservation, output comparison, bug reporting, and the module-by-module verification in [code-style-refactor.md](references/code-style-refactor.md) are required. Do not replace that workflow with generic formatting or linting.
+The **code_style refactor workflow is a central mode of this skill**. Use it only when the user asks for a structure-only/style refactor or equivalent wording; ordinary feature work follows the normal development workflow and may change behavior as requested. In code_style mode, behavior preservation, output comparison, bug reporting, and module-by-module verification in [code-style-refactor.md](references/code-style-refactor.md) are required. The externally called public entry method goes at the very bottom of its class; all private execution methods go above it in flow order. Do not replace that workflow with generic formatting or linting.
 
 ## 1. Discover before changing
 
