@@ -1,11 +1,13 @@
 ---
-name: python-agent-development
-description: Use for Python 3.12 development, refactoring, reviews, and project scaffolding, especially agent, RAG, GraphRAG, semantic layer, FastAPI, PostgreSQL, and Docker Compose work. Apply the repository's established conventions where they fit; when creating a project, use the required layout and defaults in this skill.
+name: code_style
+description: Use for Python coding and reviews, especially Python 3.12 agent, RAG, GraphRAG, semantic layer, FastAPI, PostgreSQL, and Docker Compose projects. When asked for style refactoring, class-based modularization, structure-only cleanup, code_style, or consistent script layouts, use the behavior-preserving code_style workflow and verify output equivalence before committing.
 ---
 
-# Python agent development
+# Python development and code style
 
 Use this skill for Python implementation and refactoring work across agent, RAG, GraphRAG, semantic-layer, API, and batch code. Treat the repository as the source of truth: inspect its instructions, layout, dependency declarations and lockfile, and existing code before editing. Preserve conventions that are already established and do not introduce a second way to solve the same concern without a clear need.
+
+The **code_style refactor workflow is a central mode of this skill**. Use it only when the user asks for a structure-only/style refactor or equivalent wording; ordinary feature work follows the normal development workflow and may change behavior as requested. In code_style mode, behavior preservation, output comparison, bug reporting, and the module-by-module verification in [code-style-refactor.md](references/code-style-refactor.md) are required. Do not replace that workflow with generic formatting or linting.
 
 ## 1. Discover before changing
 
@@ -59,8 +61,8 @@ Follow [project-structure.md](references/project-structure.md) for the canonical
 4. Report checks that passed, checks that failed, and checks that could not run. Do not claim an unrun check passed.
 5. Do not commit or publish unless the user asks.
 
-## 7. Style-only refactoring
+## 7. Code style refactoring mode
 
-For a request explicitly limited to style or structure, preserve behavior, public interfaces, serialized output, SQL, ordering, and side effects. Record relevant baseline behavior before changing code when practical, compare after the refactor, and report any mismatch instead of silently adjusting business logic. Keep discovered bugs separate from the refactor unless the user asks to fix them.
+Activate the dedicated workflow when the user asks for “style refactoring,” “class-ify/modularize as classes,” “structure only,” “code_style,” or asks to make a set of scripts follow one common shape. Preserve calculations and externally visible behavior. Follow every step in [code-style-refactor.md](references/code-style-refactor.md), including baseline results, deterministic-run check, one exemplary module, adapter injection, bug log, per-module comparison, and final report. If the user also asks for behavior changes, separate those from the style-only pass and confirm which changes belong in each pass when they cannot be cleanly separated.
 
 For the complete rules, load the relevant reference files linked above. Prefer the section needed for the current task rather than loading every reference for a small change.
