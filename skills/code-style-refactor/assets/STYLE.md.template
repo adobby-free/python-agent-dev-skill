@@ -1,0 +1,38 @@
+# STYLE.md: 단일 class 모듈 스타일 기록
+
+## 규칙
+`code-style-refactor` 스킬의 R1~R4를 따른다. 검사: `python scripts/check_style.py <경로>`.
+
+## 기준 예시 모듈
+- 모듈: `<경로>`
+- Before/After 요약: <한두 줄>
+- 프로젝트별 선택: <예: types 모듈 위치, docstring 언어>
+
+## 베이스라인 기록
+| 항목 | 값 |
+|---|---|
+| 명령 | |
+| 환경(Python/의존성 버전) | |
+| 입력 세트 | |
+| 결정성 확인(2회 실행) | 같음 / 다름(원인: ) |
+| 정규화 규칙 | JSON 키 정렬·소수 6자리 / CSV 정렬 여부 / XLSX 값만 |
+| 제외한 필드(전부 나열) | |
+
+## 모듈별 비교 결과
+| 모듈 | 비교 파일 수 | 결과 | 커밋 |
+|---|---|---|---|
+| | | SAME / DIFF | |
+
+## Exceptions (규칙을 못 지킨 모듈)
+| 모듈 | 이유 | 필요한 공통 변경 |
+|---|---|---|
+
+## Bugs found (not fixed)
+| module | location (file/line) | symptom | impact | status |
+|---|---|---|---|---|
+
+## Required but untouched common changes
+- <공통 코드, CLI, 레지스트리 등 이번 범위 밖 변경>
+
+## 동작 변경 후보 (별도 PR 제안)
+- <예: `llm or ...` → `is not None`, 공개 메서드 `plan` 숨김>
